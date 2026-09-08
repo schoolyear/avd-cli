@@ -2,11 +2,12 @@ package lib
 
 import (
 	"fmt"
-	"github.com/friendsofgo/errors"
 	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
+
+	"github.com/friendsofgo/errors"
 )
 
 func EnsureEmptyDirectory(path string, overwriteOnCollision bool) error {
@@ -50,34 +51,6 @@ func CopyFile(sourceFs fs.FS, sourcePath, targetPath string) error {
 	}
 
 	return nil
-}
-
-func CalcDirSizeRecursively(fsys fs.FS) (int64, error) {
-	var size int64
-	err := fs.WalkDir(fsys, ".", func(path string, entry fs.DirEntry, err error) error {
-		if err != nil {
-			return err
-		}
-		if !entry.IsDir() {
-			info, err := fs.Stat(fsys, path)
-			if err != nil {
-				return errors.Wrapf(err, "failed to get file info on %s", path)
-			}
-			size += info.Size()
-		}
-		return nil
-	})
-	return size, err
-}
-
-type EmptyFs struct{}
-
-func (e EmptyFs) ReadDir(_ string) ([]fs.DirEntry, error) {
-	return []fs.DirEntry{}, nil
-}
-
-func (e EmptyFs) Open(_ string) (fs.File, error) {
-	return nil, os.ErrNotExist
 }
 
 func CopyDirectory(sourceFs fs.FS, sourceBasePath string, targetBasePath string) error {

@@ -26,22 +26,6 @@ func newRestyClient() *resty.Client {
 		SetRetryCount(downloadRetryCount)
 }
 
-func DownloadFile(ctx context.Context, url string) ([]byte, error) {
-	res, err := newRestyClient().
-		R().
-		SetContext(ctx).
-		Get(url)
-	if err != nil {
-		return nil, errors.Wrap(err, "failed to make request to download file")
-	}
-
-	if !res.IsSuccess() {
-		return nil, errors.Errorf("failed to download file (%d): %s", res.StatusCode(), string(res.Body()))
-	}
-
-	return res.Body(), nil
-}
-
 func FetchLatestVersion(ctx context.Context) (version string, downloadUrl string, err error) {
 	releaseTag, err := GetLatestReleaseFromGithub(ctx, static.GithubRepository)
 	if err != nil {

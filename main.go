@@ -62,21 +62,6 @@ Visit https://avd.schoolyear.com for more information on how to use this tool.`,
 					commands.BundleAutoDeployCommand,
 				},
 			},
-			{
-				Name:  "image",
-				Usage: "manage images (used for v1 images)",
-				Subcommands: cli.Commands{
-					commands.ImageNewCommand,
-					commands.ImagePackageCommand,
-				},
-			},
-			{
-				Name:  "package",
-				Usage: "manage image building packages (used for v1 images)",
-				Subcommands: cli.Commands{
-					commands.PackageDeployCommand,
-				},
-			},
 			commands.UpdateCommand,
 		},
 		EnableBashCompletion: true,

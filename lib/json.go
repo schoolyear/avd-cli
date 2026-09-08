@@ -10,19 +10,6 @@ import (
 	"os"
 )
 
-func UnmarshalJSONorJSON5File[T any](searchFs fs.FS, name string) (out *T, cleanJSON []byte, err error) {
-	data, _, err := ReadJSONOrJSON5AsJSON(searchFs, name)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	if err := json.Unmarshal(data, &out); err != nil {
-		return nil, nil, errors.Wrap(err, "failed to parse json file")
-	}
-
-	return out, data, nil
-}
-
 // ReadJSONOrJSON5File reads either the json or json5 file
 // returns an error if both are found
 // returns os.ErrNotExist if neither are found
