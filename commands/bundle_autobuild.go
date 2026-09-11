@@ -86,7 +86,7 @@ var BundleAutoDeployCommand = &cli.Command{
 		&cli.StringFlag{
 			Name:  "builder-vm-size",
 			Usage: "VM size to use for the builder",
-			Value: "Standard_D2s_v4",
+			Value: "Standard_D2s_v5",
 		},
 		&cli.UintFlag{
 			Name:  "builder-disk-size",
