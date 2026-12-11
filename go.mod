@@ -12,7 +12,7 @@ require (
 	github.com/friendsofgo/errors v0.9.2
 	github.com/go-resty/resty/v2 v2.17.2
 	github.com/schollz/progressbar/v3 v3.19.1
-	github.com/schoolyear/avd-image-types v0.0.33
+	github.com/schoolyear/avd-image-types v0.0.34
 	github.com/urfave/cli/v2 v2.27.7
 	github.com/zalando/go-keyring v0.2.8
 	golang.org/x/mod v0.38.0
